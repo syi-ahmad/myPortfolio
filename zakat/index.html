@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Zakat Emas</title>
+    <style>
+      body {
+  font-family: Arial, sans-serif;
+  background: #f1f1f1;
+}
+.kontainer {
+  background: white;
+  max-width: 340px;
+  margin: 35px auto;
+  padding: 22px;
+  border-radius: 10px;
+  text-align: center;
+}
+input,button {
+  margin: 7px 0;
+  padding: 8px;
+  font-size: 1em;
+  width: 85%;
+  border-radius: 4px;
+}
+button {
+  background: #4097db;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+#hasil {
+  margin-top: 13px;
+  font-weight: bold;
+  color: #22558a;
+}
+#history {
+  margin-top: 10px;
+  text-align: left;
+  font-size: 0.96em;
+  color: #444;
+}
+h3 {
+  margin-top: 18px;
+  margin-bottom: 2px;
+  color: #22558a;
+  font-size: 1.09em;
+}
+
+    </style>
+
+<body>
+    <div class="kontainer">
+        <h2>Kalkulator Zakat Emas</h2>
+        <input type="number" id="emas-gram" placeholder="Jumlah emas (gram)" min="0">
+        <button id="hitung">Hitung Zakat</button>
+        <div id="hasil"></div>
+        <h3>Riwayat Perhitungan</h3>
+        <ul id="history"></ul>
+    </div>
+    <script>
+        let input = document.getElementById("emas-gram");
+let tombol = document.getElementById("hitung");
+let hasil = document.getElementById("hasil");
+let daftar = document.getElementById("history");
+let hargaEmas = 2260000;
+let nishob = 85;
+
+window.onload = function () {
+  let data = localStorage.getItem("list");
+  if (data) {
+    let arr = JSON.parse(data);
+    for (let i = 0; i < arr.length; i++) {
+      // console.log(arr[i]);
+      if (arr[i] < nishob) {
+        let kurang = nishob - arr[i];
+        hasil.textContent = "Belum Nishob";
+        let li = document.createElement("li");
+        let btn = document.createElement("button");
+        btn.textContent = "Hapus";
+        li.textContent =
+          arr[i] +
+          "gr kurang " +
+          kurang +
+          "gr untuk mencapai nishob (Belum Nishob)";
+        btn.addEventListener("click", function () {
+          li.remove();
+          hapus();
+        });
+        daftar.appendChild(li);
+        li.appendChild(btn);
+
+        input.value = "";
+      } else {
+        let zakat = arr[i] / 40;
+        let harga = zakat * hargaEmas;
+        let li = document.createElement("li");
+        let btn = document.createElement("button");
+        btn.textContent = "Hapus";
+        btn.addEventListener("click", function () {
+          li.remove();
+          hapus();
+        });
+        li.textContent = "Zakat : " + zakat + "gr Harga : Rp" + harga;
+        daftar.appendChild(li);
+        li.appendChild(btn);
+      }
+    }
+  } else {
+    data = [];
+  }
+};
+
+tombol.addEventListener("click", function () {
+  let masuk = input.value;
+  if (masuk === "") {
+    alert("kosong");
+    return;
+  }
+  if (masuk < nishob) {
+    simpan();
+    let kurang = nishob - masuk;
+    hasil.textContent = "Belum Nishob";
+    let li = document.createElement("li");
+    let btn = document.createElement("button");
+    btn.textContent = "Hapus";
+    li.textContent =
+      masuk + "gr kurang " + kurang + "gr untuk mencapai nishob (Belum Nishob)";
+    btn.addEventListener("click", function () {
+      li.remove();
+      hapus();
+    });
+    daftar.appendChild(li);
+    li.appendChild(btn);
+
+    input.value = "";
+  } else {
+    simpan();
+    let masuk = input.value;
+    let zakat = masuk / 40;
+    let harga = zakat * hargaEmas;
+    hasil.textContent = "Zakat : " + zakat + "gr Harga : Rp" + harga;
+
+    let li = document.createElement("li");
+    let btn = document.createElement("button");
+    btn.textContent = "Hapus";
+    btn.addEventListener("click", function () {
+      li.remove();
+      hapus();
+    });
+
+    li.textContent = "Zakat : " + zakat + "gr Harga : Rp" + harga;
+    daftar.appendChild(li);
+    li.appendChild(btn);
+
+    input.value = ""; //harus banget dibawa
+  }
+});
+
+function simpan() {
+  let data = localStorage.getItem("list");
+  if (data) {
+    data = JSON.parse(data);
+  } else {
+    data = [];
+  }
+  let masuk = input.value;
+  let num = masuk;
+  data.push(num);
+  if (data.length > 10) {
+    data.shift();
+  }
+  localStorage.setItem("list", JSON.stringify(data));
+}
+
+function hapus(index) {
+  let data = JSON.parse(localStorage.getItem("list"));
+  data.splice(index, 1); // hapus item berdasarkan index
+  localStorage.setItem("list", JSON.stringify(data));
+  // console.log("Data setelah hapus:", data);
+}
+// selesai tanggal 18 november 2025
+
+    </script>
+</body>
+
+</html>

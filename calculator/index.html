@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Calculator</title>
+</head>
+
+<body
+        style="text-align: center; display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%);color: white; ">
+        <h1>UBED</h1>
+        <div class="kalkulator"
+                style="background-color: black; display: flex; flex-direction: column; gap: 15px; padding: 30px; width: 300px; border-radius: 12px;">
+                <div><input type="text" class="tampilan" id="tampilan"
+                                style=" border: none; background-color: rgb(37, 37, 39); padding: 15px; width: 225px; border-radius: 3px; color: white; font-size: larger; font-weight: bolder; text-align: right;">
+                </div>
+                <div style="display:  flex; justify-content: center; gap: 15PX;">
+                        <div><button class="tombol angka"
+                                        style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">7</button>
+                        </div>
+                        <div><button class="tombol angka"
+                                        style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">8</button>
+                        </div>
+                        <div><button class="tombol angka"
+                                        style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">9</button>
+                        </div>
+                        <div><button class="tombol operator"
+                                        style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">/</button>
+                        </div>
+                </div>
+                <div style="display:  flex; justify-content: center; gap: 15px;">
+                        <div><button class="tombol angka"
+                                        style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">4</button>
+                        </div>
+                        <div><button class="tombol angka"
+                                        style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">5</button>
+                        </div>
+                        <div><button class="tombol angka"
+                                        style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">6</button>
+                        </div>
+                        <div><button class="tombol operator"
+                                        style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">x</button>
+                        </div>
+                </div>
+                <div style="display:  flex; justify-content: center; gap: 15px;">
+                        <div><button class="tombol angka"
+                                        style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">1</button>
+                        </div>
+                        <div><button class="tombol angka"
+                                        style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">2</button>
+                        </div>
+                        <div><button class="tombol angka"
+                                        style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">3</button>
+                        </div>
+                        <div><button class="tombol operator"
+                                        style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">-</button>
+                        </div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div style="display:  flex; justify-content: center; gap: 15px;">
+                                <div><button class="tombol angka"
+                                                style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">.</button>
+                                </div>
+                                <div><button class="tombol angka"
+                                                style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">0</button>
+                                </div>
+                                <div><button class="tombol sama-dengan"
+                                                style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">=</button>
+                                </div>
+                                <div><button class="tombol operator"
+                                                style="background-color: orangered; border: none; padding: 15px; width: 50px; height: 50px; border-radius: 10px; color: white; font-weight: bolder; font-size: large; text-align: center; display: flex; justify-content: center;">+</button>
+                                </div>
+                        </div>
+                        <div>
+                                <button class="tombol reset"
+                                        style=" width: 245px; background-color: orangered; border: none; padding: 15px; border-radius: 10px; color: white; font-weight: bolder; font-size: large;">Reset</button>
+                        </div>
+                </div>
+        </div>
+        <script>
+                // KALKULATOR DOM DASAR JAVASCRIPT
+
+var tampilan = document.getElementById("tampilan");
+var angkaTombol = document.getElementsByClassName("angka");
+var operatorTombol = document.getElementsByClassName("operator");
+var samaDenganTombol = document.getElementsByClassName("sama-dengan");
+var resetTombol = document.getElementsByClassName("reset");
+
+var sementara = "";
+var operator = "";
+var angka1 = null;
+var angka2 = null;
+var hasilBaru = false;
+
+// ======================
+// BAGIAN ANGKA
+// ======================
+for (var i = 0; i < angkaTombol.length; i++) {
+  angkaTombol[i].addEventListener("click", function () {
+    if (hasilBaru) {
+      sementara = "";
+      hasilBaru = false;
+    }
+    sementara += this.textContent;
+    tampilan.value = sementara;
+  });
+}
+
+// ======================
+// BAGIAN OPERATOR (+ - x ÷)
+// ======================
+for (let i = 0; i < operatorTombol.length; i++) {
+  operatorTombol[i].addEventListener("click", function () {
+    let simbolTampil = this.textContent; // tampil di layar
+    let simbolHitung = simbolTampil;     // dipakai buat perhitungan
+
+    // Ubah simbol kali dan bagi biar tampilannya tetap rapi
+    if (simbolTampil === "x") {
+      simbolTampil = "×";
+      simbolHitung = "*";
+    } else if (simbolTampil === "÷") {
+      simbolTampil = "÷";
+      simbolHitung = "/";
+    }
+
+    sementara += simbolHitung;
+    tampilan.value = sementara.replace(/\*/g, "×").replace(/\//g, "÷");
+  });
+}
+
+// ======================
+// MODE SERIUS (KALKULATOR NORMAL)
+// ======================
+for (let k = 0; k < samaDenganTombol.length; k++) {
+  samaDenganTombol[k].addEventListener("click", function () {
+    try {
+      let hasil = eval(sementara);
+      tampilan.value = hasil;
+      sementara = hasil.toString();
+      hasilBaru = true;
+    } catch (err) {
+      tampilan.value = "Error";
+      sementara = "";
+    }
+  });
+}
+
+// ======================
+// TOMBOL RESET
+// ======================
+for (let r = 0; r < resetTombol.length; r++) {
+  resetTombol[r].addEventListener("click", function () {
+    tampilan.value = "";
+    sementara = "";
+    operator = "";
+    angka1 = null;
+    angka2 = null;
+    hasilBaru = false;
+  });
+}
+
+        </script>
+</body>
+
+</html>

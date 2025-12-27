@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%);
+    display: flex;
+    justify-content: center;
+}
+
+p{
+    font-size: larger;
+    font-weight: bold;
+}
+
+.kontainer{
+    text-align: center;
+    background: white;
+    padding: em;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgb(0,0,0,0.3);
+    width: 370px;
+    height: 650px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.lampu-traffic{
+    background: #333;
+    width: 120px;
+    margin: 0 auto 2em;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgb(12, 34, 12);
+}
+
+.lampu{
+    width: 80px;
+    height: 80px;
+    margin: 15px auto;
+    border-radius: 50%;
+    opacity: 0.3;
+    transition: opacity 0.3s ease, box-shadow 0.3s ea;
+}
+
+.lampu.merah{
+    background: red;
+}
+
+.lampu.kuning{
+    background: yellow;
+}
+
+.lampu.hijau{
+    background: lime;
+}
+
+.lampu.nyala{
+    opacity: 1;
+    box-shadow: 0 0 30px currentColor;
+    animation: berkedip 0.5s ease-in-out;
+}
+
+@keyframes berkedip {
+    0%, 100% {transform: scale(1);}
+    50% {transform: scale(1.1);}
+}
+
+.kotrol, .kontrol-manual{
+    margin: 1em 0;
+}
+
+.tombol{
+    padding: 10px 20px;
+    margin: 5px;
+    background-color: rgb(82, 82, 196);
+    border: none;
+    border-radius: 10px;
+    color: white;
+}
+
+.tombol.manual{
+    background-color: #4e4949;;
+}
+    </style>
+</head>
+
+<body>
+    <div class="kontainer">
+        <h2>Simulasi Lampu Lalu Lintas</h2>
+
+        <div class="lampu-traffic">
+            <div class="lampu merah" id="lampu-merah"></div>
+            <div class="lampu kuning" id="lampu-kuning"></div>
+            <div class="lampu hijau" id="lampu-hijau"></div>
+        </div>
+
+        <div class="kontrol">
+            <button class="tombol" id="mulai">Mulai Otomatis</button>
+            <button class="tombol" id="berhenti">Berhenti</button>
+        </div>
+
+        <div class="kontrol-manual">
+            <button class="tombol manual" id="btn-merah">Merah</button>
+            <button class="tombol manual" id="btn-kuning">Kuning</button>
+            <button class="tombol manual" id="btn-hijau">Hijau</button>
+        </div>
+
+        <p id="status"> Setatus: Mati</p>
+    </div>
+
+    <script>
+        // Pilih elemen
+        const lampuMerah = document.getElementById("lampu-merah");
+        const lampuKuning = document.getElementById("lampu-kuning");
+        const lampuHijau = document.getElementById("lampu-hijau");
+        const tombolMulai = document.getElementById("mulai");
+        const tombolBerhenti = document.getElementById("berhenti");
+        const btnMerah = document.getElementById("btn-merah");
+        const btnKuning = document.getElementById("btn-kuning");
+        const btnHijau = document.getElementById("btn-hijau");
+        const textStatus = document.getElementById("status");
+
+        // menentukan jarak waktu antara lempu ke lampu yang lain
+        //ms=mili second / s=second, h=hour, m=minute
+        let intervalOtomatis; //interval , satuan => ms  (1000ms=1s)
+        let indexLampu = 0;
+        const urutan = ["merah", "kuning", "hijau"];
+        //0->1->2
+
+        //Fungsi mode otomatis
+        function jalanOtomatis() {
+            nyalakanLampu(urutan[indexLampu]);
+            indexLampu++;
+            if (indexLampu >= urutan.length) {
+                indexLampu = 0;
+            }
+        }
+
+        //Event tombol mulai
+        tombolMulai.addEventListener("click", function () {
+            clearInterval(intervalOtomatis); //Bersihkan interval sebelumnya
+            indexLampu = 0;
+            //jalan otomatis
+            jalanOtomatis();
+
+            //jalankan fungsi jalanOtomatisaa(), setiap 1 detik
+            intervalOtomatis = setInterval(jalanOtomatis, 1000); //ganti setiap 2 detik
+        });
+
+        // Fungsi matikan semua lampu
+        function matikanSemua() {
+            lampuMerah.classList.remove("nyala");
+            lampuKuning.classList.remove("nyala");
+            lampuHijau.classList.remove("nyala");
+        }
+
+        // Fungsi nyalakan lampu sesuai warna
+        function nyalakanLampu(warna) {
+            matikanSemua();
+            console.log(warna)                     //===========================================================console.log======
+            //switch/pilih ketika (warna)....
+            switch (warna) {
+                //jika warna adalah merah
+                case "merah":
+                    //maka... lakukan hal berikut ini
+                    lampuMerah.classList.add("nyala");
+                    textStatus.textContent = "Status: Merah - BERHENTI";
+                    // selesai
+                    break;
+                case "kuning":
+                    lampuKuning.classList.add("nyala");
+                    textStatus.textContent = "Status: Kuning - HATI-HATI";
+                    break;
+                case "hijau":
+                    lampuHijau.classList.add("nyala");
+                    textStatus.textContent = "Status: Hijau - JALAN";
+                    break;
+            }
+        }
+
+        // Event tombol Berhenti
+        tombolBerhenti.addEventListener("click", function () {
+            matikanSemua();
+            textStatus.vtextContent = "Status: Mati";
+            clearInterval(intervalOtomatis);
+        });
+
+
+        //infinitive loop
+
+        // Event tombol manual
+        btnMerah.addEventListener("click", function () {
+            nyalakanLampu("merah");
+            clearInterval(intervalOtomatis);
+        });
+
+        btnKuning.addEventListener("click", function () {
+            nyalakanLampu("kuning");
+        });
+
+        btnHijau.addEventListener("click", function () {
+            nyalakanLampu("hijau");
+        });
+
+    </script>
+</body>
+
+</html>
